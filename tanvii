@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Foundation | Small Donations. Big Impact.</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#F8F6F0] text-[#0B1F3A] transition-colors duration-300 font-sans antialiased">
+
+    <nav class="sticky top-0 z-50 glass shadow-md border-b border-[#D9D9D9]/20 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#0B1F3A] to-[#D9D9D9] flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-hands-holding-heart text-xl text-[#F8F6F0]"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-wider uppercase text-[#0B1F3A] logo-text">Aura Foundation</span>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                    <a href="#hero" class="nav-link text-[#0B1F3A]/80 hover:text-[#0B1F3A] transition-colors">Home</a>
+                    <a href="#campaigns" class="nav-link text-[#0B1F3A]/80 hover:text-[#0B1F3A] transition-colors">Campaigns</a>
+                    <a href="#donate" class="nav-link text-[#0B1F3A]/80 hover:text-[#0B1F3A] transition-colors">Donate</a>
+                    <a href="#tracker" class="nav-link text-[#0B1F3A]/80 hover:text-[#0B1F3A] transition-colors">Impact</a>
+                    <a href="#transparency" class="nav-link text-[#0B1F3A]/80 hover:text-[#0B1F3A] transition-colors">Transparency</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="themeToggle" class="p-2 rounded-full hover:bg-[#D9D9D9]/30 transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon text-lg"></i>
+                    </button>
+                    <button onclick="openModal('dashboardModal')" class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#0B1F3A] text-xs font-semibold uppercase tracking-wider hover:bg-[#0B1F3A] hover:text-[#F8F6F0] transition-all duration-300">
+                        <i class="fa-regular fa-user"></i> Dashboard
+                    </button>
+                    <a href="#donate" class="bg-[#0B1F3A] text-[#F8F6F0] px-6 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider hover:bg-[#0B1F3A]/90 transition-all duration-300 shadow-lg shadow-[#0B1F3A]/20">Donate Now</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#D9D9D9]/20 to-transparent px-4">
+        <div class="absolute inset-0 z-0 opacity-10">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#0B1F3A] rounded-full filter blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#D9D9D9] rounded-full filter blur-3xl animate-pulse delay-1000"></div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-8 animate-fade-in">
+            <span class="inline-block px-4 py-1.5 rounded-full glass border border-[#D9D9D9] text-xs font-semibold uppercase tracking-widest text-[#0B1F3A]/70">Global Philanthropy Ecosystem</span>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-[#0B1F3A] leading-tight">Small Donations.<br><span class="bg-gradient-to-r from-[#0B1F3A] to-[#D9D9D9] bg-clip-text text-transparent">Big Impact.</span></h1>
+            <p class="text-lg md:text-xl text-[#0B1F3A]/70 max-w-2xl mx-auto font-light leading-relaxed">Join thousands of global donors funding sustainable communities, verified tracking networks, and immediate ground-level crisis remediation pipelines.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#donate" class="w-full sm:w-auto bg-[#0B1F3A] text-[#F8F6F0] px-8 py-4 rounded-full font-medium tracking-wide shadow-xl shadow-[#0B1F3A]/20 hover:scale-105 transition-transform duration-300 text-center">Fund a Cause</a>
+                <button onclick="openModal('volunteerModal')" class="w-full sm:w-auto glass border border-[#0B1F3A]/20 text-[#0B1F3A] px-8 py-4 rounded-full font-medium tracking-wide hover:bg-[#0B1F3A] hover:text-[#F8F6F0] transition-all duration-300">Become a Volunteer</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-16">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="glass p-8 rounded-2xl border border-[#D9D9D9]/30 text-center transform hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                <p class="text-3xl md:text-4xl font-bold text-[#0B1F3A] mb-2" data-target="2500000">₹0</p>
+                <p class="text-xs uppercase tracking-wider text-[#0B1F3A]/60 font-semibold">Total Funds Raised</p>
+            </div>
+            <div class="glass p-8 rounded-2xl border border-[#D9D9D9]/30 text-center transform hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                <p class="text-3xl md:text-4xl font-bold text-[#0B1F3A] mb-2" data-target="12500">0</p>
+                <p class="text-xs uppercase tracking-wider text-[#0B1F3A]/60 font-semibold">Active Global Donors</p>
+            </div>
+            <div class="glass p-8 rounded-2xl border border-[#D9D9D9]/30 text-center transform hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                <p class="text-3xl md:text-4xl font-bold text-[#0B1F3A] mb-2" data-target="350">0</p>
+                <p class="text-xs uppercase tracking-wider text-[#0B1F3A]/60 font-semibold">Projects Completed</p>
+            </div>
+            <div class="glass p-8 rounded-2xl border border-[#D9D9D9]/30 text-center transform hover:-translate-y-1 transition-all duration-300 shadow-sm">
+                <p class="text-3xl md:text-4xl font-bold text-[#0B1F3A] mb-2" data-target="75">0</p>
+                <p class="text-xs uppercase tracking-wider text-[#0B1F3A]/60 font-semibold">Communities Protected</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="campaigns" class="max-w-7xl mx-auto px-4 py-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-[#0B1F3A]/50 uppercase">Active Allocations</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Urgent Micro-Campaigns</h2>
+            </div>
+            <div class="flex gap-2 mt-6 md:mt-0 overflow-x-auto pb-2">
+                <button onclick="filterCampaigns('all')" class="filter-btn active text-xs font-semibold px-5 py-2.5 rounded-full border border-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-[#F8F6F0] transition-all whitespace-nowrap">All Infrastructure</button>
+                <button onclick="filterCampaigns('Education')" class="filter-btn text-xs font-semibold px-5 py-2.5 rounded-full border border-[#D9D9D9] hover:border-[#0B1F3A] transition-all whitespace-nowrap">Education</button>
+                <button onclick="filterCampaigns('Disaster Relief')" class="filter-btn text-xs font-semibold px-5 py-2.5 rounded-full border border-[#D9D9D9] hover:border-[#0B1F3A] transition-all whitespace-nowrap">Disaster Relief</button>
+                <button onclick="filterCampaigns('Food Support')" class="filter-btn text-xs font-semibold px-5 py-2.5 rounded-full border border-[#D9D9D9] hover:border-[#0B1F3A] transition-all whitespace-nowrap">Food Support</button>
+                <button onclick="filterCampaigns('Animal Welfare')" class="filter-btn text-xs font-semibold px-5 py-2.5 rounded-full border border-[#D9D9D9] hover:border-[#0B1F3A] transition-all whitespace-nowrap">Animal Welfare</button>
+            </div>
+        </div>
+        <div id="campaignGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            </div>
+    </section>
+
+    <section id="donate" class="max-w-4xl mx-auto px-4 py-20">
+        <div class="glass border border-[#D9D9D9]/40 rounded-3xl p-6 md:p-12 shadow-xl">
+            <div class="text-center max-w-xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-[#0B1F3A]">Instant Cryptographic Donation Portal</h2>
+                <p class="text-sm text-[#0B1F3A]/60 mt-2">Every payment generates an immutable local storage transaction item, alongside cryptographic receipt schemas.</p>
+            </div>
+
+            <form id="donationForm" class="space-y-8" onsubmit="handleDonationSubmit(event)">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]/70 mb-2">Legal Identity / Organization Name</label>
+                        <input type="text" id="donorName" required class="w-full px-4 py-3.5 bg-white/50 border border-[#D9D9D9] rounded-xl focus:outline-none focus:border-[#0B1F3A] font-medium text-sm transition-all" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]/70 mb-2">Secure Communications Endpoint (Email)</label>
+                        <input type="email" id="donorEmail" required class="w-full px-4 py-3.5 bg-white/50 border border-[#D9D9D9] rounded-xl focus:outline-none focus:border-[#0B1F3A] font-medium text-sm transition-all" placeholder="johndoe@gmail.com">
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]/70 mb-2">Contact Sequence (Phone)</label>
+                        <input type="tel" id="donorPhone" class="w-full px-4 py-3.5 bg-white/50 border border-[#D9D9D9] rounded-xl focus:outline-none focus:border-[#0B1F3A] font-medium text-sm transition-all" placeholder="+91 98765 43210">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]/70 mb-2">Allocation Pipeline Sector</label>
+                        <select id="donationCategory" required class="w-full px-4 py-3.5 bg-white/50 border border-[#D9D9D9] rounded-xl focus:outline-none focus:border-[#0B1F3A] font-medium text-sm transition-all">
+                            <option value="Education">Education Infrastructure</option>
+                            <option value="Healthcare">Healthcare Pipeline</option>
+                            <option value="Food Support">Food Security Framework</option>
+                            <option value="Disaster Relief">Immediate Disaster Remediation</option>
+                            <option value="Animal Welfare">Street Animal Preservation</option>
+                            <option value="Environment">Ecological Stabilisation</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]/70 mb-3">Pre-Configured Funding Matrix (INR)</label>
+                    <div class="grid grid-cols-3 md:grid-cols-5 gap-3">
+                        <button type="button" onclick="selectAmount(1000)" class="amt-btn py-3 border border-[#D9D9D9] rounded-xl text-sm font-semibold hover:border-[#0B1F3A] transition-all">₹1,000</button>
+                        <button type="button" onclick="selectAmount(5000)" class="amt-btn py-3 border border-[#D9D9D9] rounded-xl text-sm font-semibold hover:border-[#0B1F3A] transition-all">₹5,000</button>
+                        <button type="button" onclick="selectAmount(10000)" class="amt-btn py-3 border border-[#D9D9D9] rounded-xl text-sm font-semibold hover:border-[#0B1F3A] transition-all">₹10,000</button>
+                        <button type="button" onclick="selectAmount(25000)" class="amt-btn py-3 border border-[#D9D9D9] rounded-xl text-sm font-semibold hover:border-[#0B1F3A] transition-all">₹25,000</button>
+                        <input type="number" id="customAmount" oninput="clearAmtButtons()" class="w-full px-4 py-3 bg-white/50 border border-[#D9D9D9] rounded-xl focus:outline-none focus:border-[#0B1F3A] text-center font-bold text-sm" placeholder="Custom Amt">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-[#0B1F3A]/70 mb-3">Gateway Settlement Routing Protocols</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <label class="border border-[#D9D9D9] p-4 rounded-xl flex items-center gap-3 cursor-pointer hover:border-[#0B1F3A] transition-all">
+                            <input type="radio" name="payment" value="UPI" checked class="accent-[#0B1F3A]">
+                            <span class="text-sm font-medium">UPI Gateway</span>
+                        </label>
+                        <label class="border border-[#D9D9D9] p-4 rounded-xl flex items-center gap-3 cursor-pointer hover:border-[#0B1F3A] transition-all">
+                            <input type="radio" name="payment" value="Card" class="accent-[#0B1F3A]">
+                            <span class="text-sm font-medium">Credit/Debit Card</span>
+                        </label>
+                        <label class="border border-[#D9D9D9] p-4 rounded-xl flex items-center gap-3 cursor-pointer hover:border-[#0B1F3A] transition-all">
+                            <input type="radio" name="payment" value="NetBanking" class="accent-[#0B1F3A]">
+                            <span class="text-sm font-medium">Net Banking</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 bg-[#D9D9D9]/20 p-4 rounded-xl">
+                    <input type="checkbox" id="anonymousDonation" class="w-4 h-4 accent-[#0B1F3A]">
+                    <label for="anonymousDonation" class="text-xs font-semibold uppercase tracking-wide text-[#0B1F3A]/80 cursor-pointer">Anonymize tracking on public leaderboards</label>
+                </div>
+
+                <button type="submit" class="w-full bg-[#0B1F3A] text-[#F8F6F0] py-4 rounded-xl font-semibold tracking-wider uppercase text-xs hover:bg-[#0B1F3A]/90 transition-colors shadow-lg">Authorize Settlement Pipeline</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="tracker" class="max-w-7xl mx-auto px-4 py-20 border-t border-[#D9D9D9]/30">
+        <div class="text-center mb-16">
+            <span class="text-xs font-bold tracking-widest text-[#0B1F3A]/50 uppercase">Operational Ledgers</span>
+            <h2 class="text-3xl font-bold mt-2">Real-time Metrics Tracking Dashboard</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass p-8 rounded-2xl border border-[#D9D9D9]/30 space-y-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-[#0B1F3A]/10 text-[#0B1F3A] rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div><h3 class="font-bold text-lg">Education Logistics</h3><p class="text-xs text-[#0B1F3A]/60">Academic infrastructure pipelines</p></div>
+                </div>
+                <div class="space-y-4 pt-2">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1"><span>Students fully funded</span><span class="font-bold">4,250 / 5,000</span></div>
+                        <div class="w-full bg-[#D9D9D9]/40 h-2 rounded-full overflow-hidden"><div class="bg-[#0B1F3A] h-full rounded-full transition-all duration-1000" style="width: 85%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1"><span>Schools structured & operational</span><span class="font-bold">14 / 20</span></div>
+                        <div class="w-full bg-[#D9D9D9]/40 h-2 rounded-full overflow-hidden"><div class="bg-[#0B1F3A] h-full rounded-full transition-all duration-1000" style="width: 70%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass p-8 rounded-2xl border border-[#D9D9D9]/30 space-y-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-[#0B1F3A]/10 text-[#0B1F3A] rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-house-medical"></i></div>
+                    <div><h3 class="font-bold text-lg">Medical Networks</h3><p class="text-xs text-[#0B1F3A]/60">Biomedical field systems</p></div>
+                </div>
+                <div class="space-y-4 pt-2">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1"><span>Field camps deployed</span><span class="font-bold">112 / 150</span></div>
+                        <div class="w-full bg-[#D9D9D9]/40 h-2 rounded-full overflow-hidden"><div class="bg-[#0B1F3A] h-full rounded-full transition-all duration-1000" style="width: 74%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1"><span>Active outpatients managed</span><span class="font-bold">28,900 / 30,000</span></div>
+                        <div class="w-full bg-[#D9D9D9]/40 h-2 rounded-full overflow-hidden"><div class="bg-[#0B1F3A] h-full rounded-full transition-all duration-1000" style="width: 96%;"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass p-8 rounded-2xl border border-[#D9D9D9]/30 space-y-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-[#0B1F3A]/10 text-[#0B1F3A] rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-bowl-food"></i></div>
+                    <div><h3 class="font-bold text-lg">Caloric Frameworks</h3><p class="text-xs text-[#0B1F3A]/60">Nutritional distribution clusters</p></div>
+                </div>
+                <div class="space-y-4 pt-2">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1"><span>Ration packs provisions</span><span class="font-bold">185,000 / 200,000</span></div>
+                        <div class="w-full bg-[#D9D9D9]/40 h-2 rounded-full overflow-hidden"><div class="bg-[#0B1F3A] h-full rounded-full transition-all duration-1000" style="width: 92%;"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1"><span>Displaced familial units salvaged</span><span class="font-bold">9,400 / 10,000</span></div>
+                        <div class="w-full bg-[#D9D9D9]/40 h-2 rounded-full overflow-hidden"><div class="bg-[#0B1F3A] h-full rounded-full transition-all duration-1000" style="width: 94%;"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#0B1F3A] text-[#F8F6F0] py-24 px-4 overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold tracking-widest text-[#D9D9D9]/60 uppercase">Field Verification Logs</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Verified Generative Transformations</h2>
+            </div>
+            <div class="relative">
+                <div id="carouselTrack" class="flex transition-transform duration-500 ease-out">
+                    <div class="w-full flex-shrink-0 px-4">
+                        <div class="grid md:grid-cols-2 gap-8 items-center bg-white/5 p-8 rounded-3xl border border-white/10">
+                            <div class="space-y-4">
+                                <span class="text-xs bg-[#D9D9D9]/20 px-3 py-1 rounded-full text-[#D9D9D9]">Case Ledger #99201</span>
+                                <p class="text-xl italic font-light">"The sudden escalation of flash flooding disconnected our whole micro-district framework. Aura's localized operational logistics dropped emergency payload responses inside of 14 hours."</p>
+                                <div>
+                                    <h4 class="font-bold text-base">Ananya Sharma</h4>
+                                    <p class="text-xs text-[#D9D9D9]/60">Regional Council Logistics Head, Sector 4</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-white/10 p-4 rounded-xl"><p class="text-xs text-[#D9D9D9]/60">Baseline Assessment</p><p class="text-sm font-bold mt-1 text-red-400">0 Safe Infrastructure Assets</p></div>
+                                <div class="bg-white/10 p-4 rounded-xl"><p class="text-xs text-[#D9D9D9]/60 font-medium">Post-intervention Log</p><p class="text-sm font-bold mt-1 text-green-400">1,200 Filter Matrices Active</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-4 py-20 grid lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2 space-y-6">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <h3 class="text-2xl font-bold">Real-time Stream Settlement Feed</h3>
+                    <p class="text-xs text-[#0B1F3A]/60">Global transaction registry feed</p>
+                </div>
+                <span class="flex h-3 w-3 relative"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span><span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span></span>
+            </div>
+            <div id="donorWallContainer" class="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+                </div>
+        </div>
+
+        <div class="space-y-6">
+            <h3 class="text-2xl font-bold">Contributor Core Leaderboard</h3>
+            <div class="glass border border-[#D9D9D9]/40 rounded-2xl p-6">
+                <div class="space-y-4" id="leaderboardContainer">
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="transparency" class="max-w-7xl mx-auto px-4 py-20 border-t border-[#D9D9D9]/30">
+        <div class="grid lg:grid-cols-3 gap-12 items-center">
+            <div>
+                <span class="text-xs font-bold tracking-widest text-[#0B1F3A]/50 uppercase">Cryptographic Validation</span>
+                <h2 class="text-3xl font-bold mt-2 mb-4">Uncompromising Operational Clarity</h2>
+                <p class="text-sm text-[#0B1F3A]/70 leading-relaxed">Our infrastructure runs open bookkeeping ledgers. Download verified programmatic execution data, cryptographic expenditure proofs, and audit documentation directly.</p>
+            </div>
+            <div class="lg:col-span-2 grid sm:grid-cols-2 gap-4">
+                <div class="p-6 bg-white border border-[#D9D9D9] rounded-2xl flex items-center justify-between hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-4">
+                        <div class="text-2xl text-red-600"><i class="fa-solid fa-file-pdf"></i></div>
+                        <div><h4 class="font-bold text-sm">FY 2025/26 Integrated Fiscal Audit</h4><p class="text-xs text-[#0B1F3A]/60">PDF Data Sheet • 4.2 MB</p></div>
+                    </div>
+                    <button onclick="simulateDownload()" class="p-2 hover:bg-[#D9D9D9]/30 rounded-lg transition-colors"><i class="fa-solid fa-download"></i></button>
+                </div>
+                <div class="p-6 bg-white border border-[#D9D9D9] rounded-2xl flex items-center justify-between hover:shadow-md transition-shadow">
+                    <div class="flex items-center gap-4">
+                        <div class="text-2xl text-red-600"><i class="fa-solid fa-file-pdf"></i></div>
+                        <div><h4 class="font-bold text-sm">Strategic Infrastructure Roadmap</h4><p class="text-xs text-[#0B1F3A]/60">PDF Data Sheet • 8.1 MB</p></div>
+                    </div>
+                    <button onclick="simulateDownload()" class="p-2 hover:bg-[#D9D9D9]/30 rounded-lg transition-colors"><i class="fa-solid fa-download"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0B1F3A] text-[#F8F6F0]/80 text-sm border-t border-white/10 pt-20 pb-10 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div class="space-y-4">
+                <span class="text-xl font-bold tracking-wider uppercase text-white">Aura Foundation</span>
+                <p class="text-xs text-[#D9D9D9]/60 leading-relaxed">Securing equity, infrastructural safety frameworks, and open-source public goods distribution schemas internationally.</p>
+                <div class="flex gap-4 pt-2">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-x-twitter text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-github text-lg"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4 text-xs uppercase tracking-wider">Sub-Distribution Networks</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li><a href="#campaigns" class="hover:text-white transition-colors">Micro-Campaign Matrix</a></li>
+                    <li><a href="#tracker" class="hover:text-white transition-colors">Cryptographic Tracking Ledgers</a></li>
+                    <li><a href="#transparency" class="hover:text-white transition-colors">Fiscal Disclosures</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-white mb-4 text-xs uppercase tracking-wider">Accessibility & Localization</h4>
+                <div class="space-y-3">
+                    <select class="bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-xs w-full focus:outline-none text-white">
+                        <option value="en" class="text-black">Language: English (US/Global)</option>
+                        <option value="hi" class="text-black">Language: हिन्दी (India)</option>
+                        <option value="es" class="text-black">Language: Español (LatAm)</option>
+                    </select>
+                    <button onclick="alert('Accessibility overlay layer toggled: High-contrast tracking active.')" class="w-full text-left text-xs bg-white/5 border border-white/10 px-3 py-2 rounded-lg hover:bg-white/10 text-white flex items-center justify-between">
+                        <span>High Contrast Protocol</span><i class="fa-solid fa-circle-half-stroke"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-bold text-white mb-4 text-xs uppercase tracking-wider">Operational Dispatches</h4>
+                <form onsubmit="event.preventDefault(); alert('Endpoint registered for cryptographically signed dispatches.')" class="flex gap-2">
+                    <input type="email" required class="bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 text-xs focus:outline-none w-full text-white" placeholder="secure_email@domain.com">
+                    <button type="submit" class="bg-[#F8F6F0] text-[#0B1F3A] px-4 rounded-xl hover:bg-[#D9D9D9] transition-colors"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-[#D9D9D9]/40 gap-4">
+            <p>&copy; 2026 Aura Foundation. Cryptographically Signed Open Ecosystem Operations.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">System Privacy Enclaves</a>
+                <a href="#" class="hover:text-white transition-colors">Service Level Parameters</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="volunteerModal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass bg-white max-w-lg w-full rounded-2xl border border-white/20 p-8 space-y-6 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeModal('volunteerModal')" class="absolute top-6 right-6 text-xl text-[#0B1F3A]/60 hover:text-[#0B1F3A]"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-2xl font-bold">Register as a Field Volunteer</h3>
+            <form class="space-y-4" onsubmit="handleVolunteerSubmit(event)">
+                <div><label class="block text-xs font-bold uppercase mb-1.5 text-[#0B1F3A]/70">Full Identity Name</label><input type="text" id="volName" required class="w-full px-4 py-2.5 border border-[#D9D9D9] rounded-xl text-sm bg-white/50 focus:outline-none focus:border-[#0B1F3A]"></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div><label class="block text-xs font-bold uppercase mb-1.5 text-[#0B1F3A]/70">Age</label><input type="number" id="volAge" required class="w-full px-4 py-2.5 border border-[#D9D9D9] rounded-xl text-sm bg-white/50 focus:outline-none focus:border-[#0B1F3A]"></div>
+                    <div><label class="block text-xs font-bold uppercase mb-1.5 text-[#0B1F3A]/70">Geographic Base</label><input type="text" id="volLocation" required class="w-full px-4 py-2.5 border border-[#D9D9D9] rounded-xl text-sm bg-white/50 focus:outline-none focus:border-[#0B1F3A]"></div>
+                </div>
+                <div><label class="block text-xs font-bold uppercase mb-1.5 text-[#0B1F3A]/70">Primary Domain Competency</label><input type="text" id="volSkills" placeholder="Logistics, Medical, Software, translation, etc." required class="w-full px-4 py-2.5 border border-[#D9D9D9] rounded-xl text-sm bg-white/50 focus:outline-none focus:border-[#0B1F3A]"></div>
+                <button type="submit" class="w-full bg-[#0B1F3A] text-white py-3 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#0B1F3A]/90 transition-colors shadow-md">Register Core Framework Node</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboardModal" class="fixed inset-0 z-50 invisible opacity-0 transition-all duration-300 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass bg-white max-w-4xl w-full rounded-3xl border border-white/20 p-6 md:p-10 relative max-h-[85vh] overflow-y-auto">
+            <button onclick="closeModal('dashboardModal')" class="absolute top-6 right-6 text-xl text-[#0B1F3A]/60 hover:text-[#0B1F3A]"><i class="fa-solid fa-xmark"></i></button>
+            <div class="border-b border-[#D9D9D9] pb-6 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-[#0B1F3A] to-[#D9D9D9] flex items-center justify-center text-white text-xl font-bold shadow-md">JD</div>
+                    <div><h3 class="text-xl font-bold" id="dashDonorName">Verified Platform Contributor</h3><p class="text-xs text-[#0B1F3A]/60 font-mono" id="dashDonorEmail">johndoe@gmail.com</p></div>
+                </div>
+                <div class="flex flex-wrap gap-2" id="badgeContainer">
+                    </div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="p-4 bg-[#D9D9D9]/20 rounded-xl"><p class="text-xs text-[#0B1F3A]/60 uppercase tracking-wide font-bold">Aggregate Capital Routing</p><p class="text-2xl font-bold mt-1 text-[#0B1F3A]" id="dashTotalAmt">₹0</p></div>
+                <div class="p-4 bg-[#D9D9D9]/20 rounded-xl"><p class="text-xs text-[#0B1F3A]/60 uppercase tracking-wide font-bold">Transaction Sequence Counts</p><p class="text-2xl font-bold mt-1 text-[#0B1F3A]" id="dashCount">0 Transactions</p></div>
+                <div class="p-4 bg-[#D9D9D9]/20 rounded-xl"><p class="text-xs text-[#0B1F3A]/60 uppercase tracking-wide font-bold">System Volunteer Status</p><p class="text-2xl font-bold mt-1 text-green-600 text-sm tracking-wide uppercase font-semibold" id="dashVolStatus">Not Node Registered</p></div>
+            </div>
+            <div class="space-y-4">
+                <h4 class="font-bold text-sm uppercase tracking-wide">Historical Immutable Transaction Enclaves</h4>
+                <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-[#0B1F3A] text-[#F8F6F0] rounded-lg"><tr><th class="p-3 rounded-l-lg">Transaction Hash ID</th><th class="p-3">Sector Target</th><th class="p-3">Volume Managed</th><th class="p-3">Gateway</th><th class="p-3 rounded-r-lg text-right">Verification Package</th></tr></thead><tbody id="dashTableBody"></tbody></table></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col items-end space-y-4">
+        <div id="aiChatWindow" class="w-80 md:w-96 h-[450px] bg-white rounded-2xl shadow-2xl border border-[#D9D9D9] overflow-hidden flex flex-col hidden animate-fade-in glass">
+            <div class="bg-[#0B1F3A] p-4 text-[#F8F6F0] flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div><span class="text-xs font-bold tracking-wider uppercase">Aura AI Autonomous Auditor</span></div><button onclick="toggleAIChat()" class="text-white/80 hover:text-white"><i class="fa-solid fa-minus"></i></button></div>
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+                <div class="bg-[#D9D9D9]/30 p-3 rounded-xl max-w-[85%] text-[#0B1F3A]">Greetings. I am the system operational mapping engine. Query me relative to active allocation funnels, infrastructure audit indices, or transaction confirmation generation.</div>
+            </div>
+            <form onsubmit="handleAIChatSubmit(event)" class="p-3 border-t border-[#D9D9D9] flex gap-2 bg-[#F8F6F0]/50"><input type="text" id="aiInput" placeholder="Ask about fund tracking indices..." class="w-full px-3 py-2 bg-white border border-[#D9D9D9] rounded-xl text-xs focus:outline-none"><button type="submit" class="bg-[#0B1F3A] text-white px-4 rounded-xl text-xs font-semibold"><i class="fa-solid fa-paper-plane"></i></button></form>
+        </div>
+        <button onclick="toggleAIChat()" class="w-14 h-14 rounded-full bg-[#0B1F3A] text-white flex items-center justify-center text-xl shadow-2xl hover:scale-110 transition-transform duration-300" aria-label="Toggle AI Assistant"><i class="fa-solid fa-robot"></i></button>
+    </div>
+
+    <button id="backToTop" class="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-white border border-[#D9D9D9] text-[#0B1F3A] flex items-center justify-center hidden shadow-md opacity-80 hover:opacity-100 transition-all duration-300"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script src="app.js"></script>
+</body>
+</html>
